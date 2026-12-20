@@ -1,5 +1,5 @@
 name:.github/workflows/build-apk.yml
-on:
+on: .github/workflows/build-apk.yml
   workflow_dispatch:
   push:
     branches: [ main ]
