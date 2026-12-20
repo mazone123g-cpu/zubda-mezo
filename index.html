@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الزبدة | رفيق مذاكرتك 🧈</title>
+<meta name="theme-color" content="#f5b301">
+<meta name="description" content="الزبدة: مساحة بسيطة لتنظيم المذاكرة وتلخيص النصوص ومراجعة المحاضرات.">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<style>
+*{font-family:Tajawal,sans-serif;box-sizing:border-box}
+:root{--bg:#fff8ec;--card:#fff;--text:#222;--soft:#fff3d6}
+body.dark{--bg:#171717;--card:#242424;--text:#f5f5f5;--soft:#333}
+body{margin:0;background:var(--bg);color:var(--text);padding:12px 14px 110px;max-width:680px;margin:auto;line-height:1.55}
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#f5b301,#ffd76a);color:#29210b;border-radius:24px;padding:20px 18px;margin:4px 0 14px;box-shadow:0 8px 24px #b783142b}
+.hero:after{content:"🧈";position:absolute;left:12px;top:12px;font-size:58px;opacity:.2;transform:rotate(-14deg)}
+.hero h1{text-align:right;margin:0;font-size:clamp(28px,7vw,38px);letter-spacing:-.5px}.hero p{margin:5px 0 0;font-weight:700;max-width:80%}
+.hero .brandline{display:inline-flex;align-items:center;gap:7px;background:#fff8e5b8;border:1px solid #8c650033;padding:5px 11px;border-radius:999px;font-size:12px;font-weight:900;margin-bottom:9px}.hero .hero-foot{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.hero .hero-chip{background:#3b2c08;color:#fff4ce;border-radius:999px;padding:6px 10px;font-size:12px;font-weight:700}
+.footer{margin:24px 0 10px;text-align:center;padding:16px 10px;border-top:1px solid #b98b2d55;color:var(--text);font-size:12px;opacity:.82}.footer strong{display:block;font-size:14px;margin-top:4px}.footer .heart{color:#d64b4b}
+.notice{background:#fff0c2;color:#5b4200;border:1px solid #f1d477;padding:10px 12px;border-radius:13px;font-size:13px;margin:10px 0}
+body.dark .notice{background:#453817;color:#ffe6a0;border-color:#695323}
+.card{border:1px solid #00000008}.card h3{margin:2px 0 10px}
+input:focus,textarea:focus,button:focus-visible{outline:3px solid #d99b00;outline-offset:2px}
+button{min-height:44px}button:active{transform:scale(.985)}
+.result{align-items:flex-start}.result img{width:104px;aspect-ratio:16/9;object-fit:cover}
+.result div{min-width:0}.result b{display:block;overflow-wrap:anywhere}
+#out{line-height:1.8;overflow-wrap:anywhere}.empty{color:#777;text-align:center;padding:18px}
+@media(min-width:600px){body{padding-top:20px}.hero{padding:24px}.card{padding:18px}}
+h1{text-align:center;margin:6px}
+.dua{text-align:center;background:var(--soft);border-radius:14px;padding:10px;margin:10px 0;font-weight:700}
+.card{background:var(--card);border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 2px 10px #0002}
+.stats{display:flex;gap:8px}.stats div{flex:1;background:#222;color:#fff;border-radius:14px;padding:10px;text-align:center;font-size:13px}
+.stats b{display:block;font-size:15px}
+input,button,textarea{width:100%;padding:13px;border-radius:12px;border:1px solid #ccc;margin:6px 0;font-size:16px;background:var(--card);color:var(--text)}
+button{background:#f5b301;border:0;font-weight:900;cursor:pointer;color:#222}
+button:disabled{opacity:.5}
+.alt{background:var(--soft)!important;color:var(--text)!important}
+.row{display:flex;gap:8px}.row button{flex:1}
+.result{display:flex;gap:10px;align-items:center;cursor:pointer;padding:9px 0;border-bottom:1px solid #8883}
+.result img{width:105px;border-radius:10px}
+#zubdaMsg{display:none;background:#222;color:#fff;border-radius:14px;padding:12px;margin:10px 0}
+#robot{position:fixed;bottom:92px;left:16px;width:60px;height:60px;border-radius:50%;font-size:29px;z-index:9;box-shadow:0 4px 16px #0004}
+#chat{display:none;position:fixed;inset:auto 12px 160px 12px;background:var(--card);border-radius:18px;padding:14px;box-shadow:0 5px 30px #0004;z-index:9;max-height:60vh;overflow:auto}
+.msg{background:var(--soft);padding:10px;border-radius:12px;margin:8px 0;white-space:pre-wrap}
+#tabs{position:fixed;bottom:0;right:0;left:0;background:var(--card);display:flex;box-shadow:0 -2px 12px #0003;z-index:8;padding:6px}
+#tabs button{flex:1;background:none;margin:0;padding:6px;font-size:20px;color:#888}
+#tabs span{display:block;font-size:11px}
+#tabs button.active{color:var(--text);background:var(--soft)}
+.flash{background:var(--soft);border-radius:14px;padding:18px;margin:10px 0;text-align:center;cursor:pointer;min-height:90px}
+.hist{padding:10px 0;border-bottom:1px solid #8883;cursor:pointer}
+small{opacity:.7}
+</style>
+</head>
+<body>
+<header class="hero">
+ <div class="brandline">منصة مذاكرة ذكية للطلاب</div>
+ <h1>🧈 الزبدة</h1>
+ <p>رفيق مذاكرتك… افهم، لخّص، وراجع بطريقتك.</p>
+ <div class="hero-foot"><span class="hero-chip">📚 تعلّم بذكاء</span><span class="hero-chip">🎧 اسمع وراجع</span><span class="hero-chip">✨ خطواتك محفوظة على جهازك</span></div>
+</header>
+<div class="dua">خطوة صغيرة كل يوم بتصنع فرق كبير 📚</div>
+<div class="notice">نسخة هجينة: البحث في يوتيوب متاح، والاستماع والشرح الصوتي يعملان من الهاتف. التلخيص المحلي يعمل للنصوص وملفات PDF دون اشتراك؛ الذكاء السحابي المتقدم يحتاج خادماً آمناً.</div>
+<div id="zubdaMsg"></div>
+
+<section id="page-home">
+ <div class="stats">
+  <div>المستوى<b id="level"></b></div>
+  <div>الستريك 🔥<b id="streak"></b></div>
+  <div>مهمة اليوم<b id="mission"></b></div>
+ </div>
+ <div class="row">
+  <button class="alt" onclick="noLectures()">ما كان في محاضرات</button>
+  <button class="alt" onclick="toggleDark()">🌙 ليلي</button>
+ </div>
+
+ <div class="card">
+  <h3>لخص محاضرة يوتيوب</h3>
+  <input id="url" placeholder="الصق رابط يوتيوب" onkeydown="if(event.key=='Enter')summarize()">
+  <button id="sumBtn" onclick="summarize()">لخص لي 🧈</button>
+ </div>
+
+ <div class="card" id="outCard" style="display:none">
+  <h3>التلخيص</h3>
+  <div id="out" style="white-space:pre-wrap"></div>
+  <div id="listenBox"></div>
+  <div class="row">
+   <button class="alt" onclick="copyOut()">نسخ</button>
+   <button class="alt" onclick="speakOut()">🔊 اسمع</button>
+   <button class="alt" onclick="shareOut()">مشاركة</button>
+   <button class="alt" id="favBtn" onclick="fav()">⭐</button>
+  </div>
+  <h3>اسأل عن المحاضرة</h3>
+  <input id="askInput" placeholder="ما فهمت شنو؟" onkeydown="if(event.key=='Enter')askLecture()">
+  <button onclick="askLecture()">اسأل</button>
+  <button class="alt" onclick="explainSummary()">🧠 اشرح لي المحاضرة شرحاً تعليمياً</button>
+  <p><small>الشرح التعليمي يرتب الفكرة، يبسّط المصطلحات، ويضيف أمثلة وأسئلة مراجعة عند توفر خادم الذكاء الاصطناعي.</small></p>
+  <div id="askOut" class="msg" style="display:none"></div>
+ </div>
+
+ <div class="card">
+  <h3>PDF أو مقال</h3>
+  <input type="file" id="pdfFile" accept="application/pdf">
+  <button class="alt" onclick="summarizePDF()">لخص الـ PDF</button>
+  <textarea id="article" rows="4" placeholder="أو الصق نص المقال هنا"></textarea>
+  <button class="alt" onclick="summarizeText(article.value)">لخص النص</button>
+  <p><small>التلخيص المحلي يعمل دون مفتاح ذكاء اصطناعي، وقد يحتاج مراجعة بشرية للنصوص العلمية.</small></p>
+ </div>
+
+ <div class="card">
+  <h3>⏱️ مؤقت مذاكرة</h3>
+  <h2 id="timer" style="text-align:center">25:00</h2>
+  <div class="row">
+   <button class="alt" onclick="setTime(15)">15</button>
+   <button class="alt" onclick="setTime(25)">25</button>
+   <button class="alt" onclick="setTime(45)">45</button>
+   <button class="alt" onclick="setTime(60)">60</button>
+  </div>
+  <input id="customTime" type="number" min="1" max="300" placeholder="أو اكتب دقايقك براك، مثلا 90">
+  <button class="alt" onclick="setTime(+customTime.value)">ثبّت وقتي</button>
+  <div class="row">
+   <button onclick="startTimer()">ابدأ</button>
+   <button class="alt" onclick="pauseTimer()">وقّف</button>
+   <button class="alt" onclick="resetTimer()">صفّر</button>
+  </div>
+ </div>
+</section>
+
+<section id="page-search" style="display:none">
+ <div class="card">
+  <h3>ابحث في يوتيوب 🔍</h3>
+  <input id="q" placeholder="اسم المحاضرة" onkeydown="if(event.key=='Enter')searchYT()">
+  <button onclick="searchYT()">بحث</button>
+  <div id="results"></div>
+ </div>
+</section>
+
+<section id="page-history" style="display:none">
+ <div class="card"><h3>محاضراتي 📚</h3><p><small>المحاضرات محفوظة في هذا الجهاز فقط.</small></p><div id="history"></div><button class="alt" onclick="clearHistory()">مسح سجل المحاضرات</button></div>
+</section>
+
+<section id="page-quiz" style="display:none">
+ <div class="card">
+  <h3>اختبار وبطاقات 🎯</h3>
+  <p><small>لخص محاضرة أول، بعدها تعال هنا.</small></p>
+  <button onclick="makeQuiz()">اعمل لي اختبار</button>
+  <div id="quizBox"></div>
+  <button class="alt" onclick="makeCards()">بطاقات مراجعة</button>
+  <div id="cardsBox"></div>
+ </div>
+</section>
+
+<button id="robot" onclick="toggleChat()">🤖</button>
+<div id="chat">
+ <div style="display:flex;justify-content:space-between;align-items:center">
+  <b>دردش مع زبدة 🤖 الدعم الفني</b>
+  <button class="alt" style="width:42px;margin:0;padding:8px" onclick="chat.style.display='none'">✕</button>
+ </div>
+ <div id="msgs"></div>
+ <input id="chatInput" placeholder="وقف ليك شنو؟" onkeydown="if(event.key=='Enter')askZubda()">
+ <button onclick="askZubda()">أرسل</button>
+</div>
+
+<nav id="tabs">
+ <button class="active" onclick="showTab('home',this)">🏠<span>الرئيسية</span></button>
+ <button onclick="showTab('search',this)">🔍<span>البحث</span></button>
+ <button onclick="showTab('history',this)">📚<span>محاضراتي</span></button>
+ <button onclick="showTab('quiz',this)">🎯<span>اختبار</span></button>
+ <button onclick="toggleChat(true)">🤖<span>زبدة</span></button>
+</nav>
+<footer class="footer">© جميع الحقوق محفوظة لموقع ميزو<strong>صانع التطبيق: ميزو / مازن <span class="heart">♥</span></strong></footer>
+
+<script>
+// لا تضع مفاتيح API داخل ملف HTML؛ أي زائر يستطيع استخراجها.
+const GEMINI_KEY="";
+const YOUTUBE_KEY="AIzaSyBNV3179JZ5cYJpM6yPGwcna0OLnlXkWPQ";
+const $=id=>document.getElementById(id);
+const today=()=>new Date().toDateString();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let lastSummary="",currentTitle="محاضرة",currentIndex=-1,quiz=[],score=0,answered=0,currentTab="home";
+let data;
+try{data=JSON.parse(localStorage.getItem("zubda")||'{"count":0,"streak":0,"last":"","history":[],"missionDone":""}');}
+catch(e){data={count:0,streak:0,last:"",history:[],missionDone:""};}
+if(!data||!Array.isArray(data.history)){data={count:0,streak:0,last:"",history:[],missionDone:""};}
+if(localStorage.dark=="dark")document.body.classList.add("dark");
+
+/* الستريك يتصفر لو غابت أكتر من يوم */
+if(data.last&&(new Date(today())-new Date(data.last))/864e5>1&&data.streak>0){
+ data.streak=0;localStorage.zubda=JSON.stringify(data);
+ setTimeout(()=>showMsg("الستريك راح عشان الغياب، نبدا من جديد وما مشكلة 💪"),500);
+}
+
+function save(){try{localStorage.setItem("zubda",JSON.stringify(data));render()}catch(e){showMsg("مساحة التخزين ممتلئة؛ احذف بعض البيانات أو المحاضرات القديمة.")}}
+function showMsg(t){zubdaMsg.style.display="block";zubdaMsg.innerText="🧈 "+t;window.scrollTo({top:0,behavior:"smooth"})}
+function toggleDark(){document.body.classList.toggle("dark");localStorage.dark=document.body.classList.contains("dark")?"dark":""}
+function levelName(){return data.count>=20?"حفار دفعتك":data.count>=10?"طالب مجتهد":data.count>=3?"برلوم ماشي صاح":"برلوم جديد"}
+function render(){
+ $("level").innerText=levelName();$("streak").innerText=data.streak+" يوم";
+ $("mission").innerText=data.missionDone==today()?"خلصت ✅":"لخص محاضرة";
+ $("history").innerHTML=data.history.map((h,i)=>`<div class="hist" onclick="openHist(${i})">${h.fav?"⭐":"▶️"} <b>${esc(h.title)}</b><br><small>${esc(h.date)}</small></div>`).join("")||"لسه ما في محاضرات";
+ favBtn.innerText=data.history[currentIndex]?.fav?"⭐ اتفضّلت":"⭐";
+}
+function noLectures(){
+ if(data.last==today())return showMsg("سجلناها ليك اليوم خلاص ✅");
+ data.last=today();save();showMsg("تمام، الستريك محفوظ. ما كان في محاضرات ما ذنبك.");
+}
+function showTab(name,btn){
+ currentTab=name;
+ ["home","search","history","quiz"].forEach(p=>$("page-"+p).style.display=p==name?"block":"none");
+ document.querySelectorAll("#tabs button").forEach(b=>b.classList.remove("active"));
+ if(btn)btn.classList.add("active");window.scrollTo(0,0);
+}
+function toggleChat(open){
+ chat.style.display=(open||chat.style.display!="block")?"block":"none";
+ if(chat.style.display=="block")chatInput.focus();
+}
+/* زر الرجوع: يقفل الدعم، أو يرجع للرئيسية، قبل ما يقفل التطبيق */
+window.history.pushState(null,"");
+window.onpopstate=()=>{
+ if(chat.style.display=="block")chat.style.display="none";
+ else if(currentTab!="home")showTab("home",document.querySelector("#tabs button"));
+ window.history.pushState(null,"");
+};
+
+// طبقة هجينة: أدوات محلية مجانية أولاً، وخادم ذكاء اصطناعي اختياري عند ضبطه.
+const AI_ENDPOINT=""; // ضع رابط خادمك الآمن هنا بعد نشره، ولا تضع مفتاح Gemini في HTML.
+function extractText(parts){
+ return (parts||[]).map(x=>x.text||"").join("\n").trim();
+}
+function localSummary(raw){
+ const text=String(raw||"").replace(/\s+/g," ").trim();
+ if(text.length<80) return "النص قصير جداً لإنتاج تلخيص مفيد. أضف محتوى أطول.";
+ const sentences=(text.match(/[^.!؟。\n]+[.!؟。]?/g)||[text]).map(x=>x.trim()).filter(x=>x.length>35);
+ const words=(text.toLowerCase().match(/[\u0600-\u06ff]{3,}|[a-z]{4,}/g)||[]);
+ const freq={}; words.forEach(w=>freq[w]=(freq[w]||0)+1);
+ const ranked=sentences.map((sentence,index)=>{
+  const ws=sentence.toLowerCase().match(/[\u0600-\u06ff]{3,}|[a-z]{4,}/g)||[];
+  const score=ws.reduce((n,w)=>n+(freq[w]||0),0)/(Math.sqrt(ws.length)||1);
+  return {sentence,index,score};
+ }).sort((a,b)=>b.score-a.score).slice(0,Math.min(7,Math.max(3,Math.ceil(sentences.length*.22)))).sort((a,b)=>a.index-b.index);
+ const key=ranked.map(x=>"• "+x.sentence).join("\n");
+ const terms=Object.entries(freq).filter(([w,n])=>n>1).sort((a,b)=>b[1]-a[1]).slice(0,8).map(x=>x[0]).join("، ");
+ return "🧈 الزبدة (تلخيص محلي)\n"+key+"\n\n📌 كلمات متكررة ومهمة\n"+(terms||"راجع المصطلحات الأساسية في النص.")+"\n\n⚠️ ملاحظة: دا تلخيص استخراجي محلي؛ ما بديل عن مراجعة المحاضرة، وقد لا يلتقط المعاني الضمنية.";
+}
+const TASK_PROMPTS={
+ summary:"لخّص المحتوى بالعربية الواضحة. استخرج الفكرة العامة، أهم النقاط، المصطلحات، وما ينبغي تذكره. لا تضف معلومات غير موجودة بالمصدر، واذكر إذا كان النص ناقصاً.",
+ explain:"أنت معلّم متمكن تشرح لطالب. اكتب شرحاً تعليمياً مفهوماً وليس تفريغاً حرفياً. ابدأ بعنوان وهدف المحاضرة، ثم اشرح الأفكار بالترتيب خطوة خطوة بلغة عربية بسيطة، وعرّف المصطلحات العلمية مع English term وترجمتها، ووضح العلاقات والأسباب والنتائج، وأضف مثالاً واضحاً لكل فكرة صعبة إذا أمكن. بعد ذلك ضع: (1) أهم النقاط للحفظ، (2) أخطاء أو لبس شائع، (3) خلاصة قصيرة، (4) خمسة أسئلة مراجعة مع إجاباتها. التزم بالمصدر ولا تخترع حقائق؛ إذا كانت معلومة غير واضحة فقل ذلك صراحة. اجعل الشرح وافياً وسهل القراءة.",
+ question:"أجب عن سؤال الطالب اعتماداً على محتوى المحاضرة فقط. اشرح السبب بلغة بسيطة، واذكر الجزء المرتبط من المحتوى. إذا لم تتوفر الإجابة في المصدر فقل إنها غير موجودة بدلاً من التخمين.",
+ quiz:"أنشئ اختباراً تعليمياً من محتوى المحاضرة بصيغة JSON فقط، مع أسئلة متعددة الخيارات وإجابة صحيحة وتفسير مختصر.",
+ cards:"أنشئ بطاقات مراجعة من محتوى المحاضرة بصيغة JSON فقط، كل بطاقة سؤال وجواب مختصران."
+};
+function localExplain(raw){
+ const source=String(raw||"").replace(/\s+/g," ").trim();
+ if(source.length<120)return "المحتوى المتاح قصير جداً لشرح تعليمي مفيد. أضف نص المحاضرة أو صفحات أكثر من ملف PDF.";
+ const sentences=(source.match(/[^.!؟。]+[.!؟。]?/g)||[source]).map(x=>x.trim()).filter(x=>x.length>35);
+ const chunks=[];for(let i=0;i<sentences.length;i+=3)chunks.push(sentences.slice(i,i+3).join(" "));
+ return "🧠 شرح المحاضرة من النص المتاح\n\n"+
+ "📘 الفكرة العامة\n"+(chunks[0]||sentences[0]||source.slice(0,500))+"\n\n"+
+ "📚 الأفكار بالترتيب\n"+chunks.slice(1,9).map((x,i)=>(i+1)+") "+x).join("\n\n")+"\n\n"+
+ "📌 أهم ما تراجعه\n"+sentences.slice(0,Math.min(5,sentences.length)).map(x=>"• "+x).join("\n")+"\n\n"+
+ "⚠️ تنبيه: دي قراءة وتنظيم للنص محلياً، وليست شرح ذكاء اصطناعي كاملاً. عشان أشرح المصطلحات وأضيف أمثلة دقيقة وأسئلة بإجابات، لازم يتربط خادم AI آمن في إعداد AI_ENDPOINT. ما حأخترع شرحاً من معلومات ما موجودة في المحاضرة.";
+}
+async function smartText(text,task="summary"){
+ const prompt=TASK_PROMPTS[task]||TASK_PROMPTS.summary;
+ if(AI_ENDPOINT){
+  const response=await fetch(AI_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text,task,language:"ar",prompt,style:"teacher_explainer",includeExamples:task==="explain",includeReviewQuestions:task==="explain"})});
+  if(!response.ok)throw new Error("خادم الذكاء الاصطناعي غير متاح حالياً.");
+  const data=await response.json(); if(data.output)return data.output;
+  throw new Error("الخادم رجّع نتيجة غير مكتملة.");
+ }
+ if(task==="summary")return localSummary(text);
+ if(task==="explain")return localExplain(text);
+ if(task==="question")return "الشرح الذكي والإجابة عن الأسئلة يحتاجان خادم AI آمن. حالياً أقدر أرتب النص وأستخرج أهم جمله، لكن ما حأخمن إجابة غير موجودة في المصدر.";
+ return "الاختبار والبطاقات الذكية تحتاج خادم AI آمن؛ التلخيص المحلي ما كفاية لتوليد إجابات موثوقة.";
+}
+const PROMPT="لخص بالعربي البسيط في أقسام واضحة: الزبدة، المهم للامتحان، الشرح ببساطة، كلمات مفتاحية.";
+function finishSummary(text,title,link=""){
+ if(!String(text||"").trim())throw new Error("ما وصل ملخص صالح. جرب تاني.");
+ lastSummary=text;currentTitle=title;outCard.style.display="block";out.innerText=text;
+ let first=data.count==0,missionWas=data.missionDone==today();
+ data.count++;if(data.last!=today()){data.streak++;data.last=today()}
+ data.missionDone=today();
+ data.history.unshift({title,url:link,summary:text,date:new Date().toLocaleDateString("ar"),fav:false});
+ data.history=data.history.slice(0,20);currentIndex=0;save();
+ if(first)showMsg("أول محاضرة اتلخصت، كدا بدينا صاح 🎉");
+ else if(!missionWas)showMsg("مهمة اليوم خلصت، الستريك ماشي 🔥");
+ outCard.scrollIntoView({behavior:"smooth"});
+}
+async function summarize(){
+ const link=url.value.trim();
+ if(!/^https?:\/\/(www\.)?(youtube\.com|youtu\.be)\//i.test(link))return showMsg("خت رابط يوتيوب صحيح يبدأ بـ https:// أول.");
+ outCard.style.display="block";
+ const id=(link.match(/[?&]v=([^&]+)/)||link.match(/youtu\.be\/([^?&/]+)/)||link.match(/shorts\/([^?&/]+)/)||[])[1];
+ $("listenBox").innerHTML=id?`<div class="card"><b>🎧 استمع للمحاضرة</b><iframe title="مشغل يوتيوب" width="100%" height="210" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="border:0;border-radius:14px"></iframe></div>`:"";
+ out.innerText="لتلخيص فيديو يوتيوب بدقة، الصق نص التفريغ/الترجمة في خانة المقال بالأسفل. مشغل الفيديو جاهز للاستماع.";
+ sumBtn.disabled=false;
+}
+async function summarizeText(text){
+ if(!text.trim())return showMsg("الصق النص أول.");
+ outCard.style.display="block";out.innerText="بلخص... 🧈";
+ try{finishSummary(await smartText(text.slice(0,30000),"summary"),"مقال / نص")}
+ catch(e){out.innerText=e.message}
+}
+async function summarizePDF(){
+ let f=pdfFile.files[0];if(!f)return showMsg("اختار ملف PDF أول.");
+ if(f.size>15*1024*1024)return showMsg("الملف كبير؛ اختار PDF أصغر من 15 ميجابايت.");
+ outCard.style.display="block";out.innerText="بقرا الـ PDF... 🧈";
+ try{
+  pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+  let pdf=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise,text="";
+  for(let i=1;i<=Math.min(pdf.numPages,30);i++){
+   let page=await pdf.getPage(i),c=await page.getTextContent();
+   text+=c.items.map(x=>x.str).join(" ")+"\n";
+  }
+  if(!text.trim())throw new Error("الـ PDF دا صور ما نص، ما بقدر أقراهو.");
+  finishSummary(await smartText(text.slice(0,30000),"summary"),f.name);
+ }catch(e){out.innerText=e.message}
+}
+async function searchYT(){
+ if(!YOUTUBE_KEY)return showMsg("البحث يحتاج إعداد YouTube API من خلال خادم آمن قبل تفعيله.");
+ if(!q.value.trim())return showMsg("اكتب اسم المحاضرة أول.");
+ if(!navigator.onLine)return showMsg("ما في نت، البحث محتاج نت.");
+ results.innerHTML="بفتش... 🔍";
+ try{
+  let r=await fetch(`https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=10&q=${encodeURIComponent(q.value)}&key=${YOUTUBE_KEY}`);
+  let j=await r.json();
+  if(!r.ok)throw new Error("البحث واقف، مفتاح يوتيوب أو حصتو خلصت.");
+  results.innerHTML="";
+  const items=j.items||[];
+  if(!items.length){results.innerHTML='<div class="empty">ما لقيت نتائج، جرّب كلمات تانية.</div>';return;}
+  items.forEach(v=>{
+   const item=document.createElement("button");item.type="button";item.className="result alt";
+   const img=document.createElement("img");img.src=v.snippet.thumbnails?.medium?.url||"";img.alt="";img.loading="lazy";
+   const info=document.createElement("div"),title=document.createElement("b"),channel=document.createElement("small");
+   title.textContent=v.snippet.title;channel.textContent=v.snippet.channelTitle;info.append(title,document.createElement("br"),channel);item.append(img,info);
+   item.addEventListener("click",()=>pick(v.id.videoId,v.snippet.title));results.append(item);
+  });
+ }catch(e){results.innerHTML=e.message}
+}
+function pick(id,title){currentTitle=title;url.value="https://youtube.com/watch?v="+id;showTab("home",document.querySelector("#tabs button"));summarize()}
+function clearHistory(){
+ if(!confirm("متأكد من مسح كل المحاضرات المحفوظة على هذا الجهاز؟"))return;
+ data.history=[];currentIndex=-1;lastSummary="";save();showMsg("تم مسح سجل المحاضرات من هذا الجهاز.");
+}
+function openHist(i){
+ let h=data.history[i];lastSummary=h.summary;currentTitle=h.title;currentIndex=i;url.value=h.url||"";
+ showTab("home",document.querySelector("#tabs button"));
+ outCard.style.display="block";out.innerText=h.summary;render();outCard.scrollIntoView();
+}
+async function copyOut(){
+ try{await navigator.clipboard.writeText(out.innerText);showMsg("اتنسخ ✅")}
+ catch(e){showMsg("النسخ ما اشتغل، دوس مطول على الملخص وانسخو بيدك.")}
+}
+function speakOut(){if(!("speechSynthesis" in window))return showMsg("ميزة القراءة الصوتية غير مدعومة في المتصفح دا.");speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(out.innerText);u.lang="ar-SA";speechSynthesis.speak(u)}
+function shareOut(){navigator.share?navigator.share({title:"الزبدة",text:out.innerText}).catch(()=>{}):copyOut()}
+function fav(){
+ if(currentIndex<0||!data.history[currentIndex])return showMsg("لخص أو افتح محاضرة أول.");
+ data.history[currentIndex].fav=!data.history[currentIndex].fav;save();
+ showMsg(data.history[currentIndex].fav?"اتحفظت في المفضلة ⭐":"اتشالت من المفضلة");
+}
+async function askLecture(){
+ if(!lastSummary)return showMsg("لخص محاضرة أول.");
+ if(!askInput.value.trim())return showMsg("اكتب سؤالك أول.");
+ askOut.style.display="block";askOut.innerText="بفكر... 🧈";
+ try{askOut.innerText=await smartText(lastSummary+"\n\nسؤال الطالب: "+askInput.value,"question")}
+ catch(e){askOut.innerText=e.message}
+}
+async function explainSummary(){
+ if(!lastSummary)return showMsg("لخص نص أو PDF أول.");
+ askOut.style.display="block";askOut.innerText="بجهز شرحاً تعليمياً مرتباً... 🧠";
+ try{askOut.innerText=await smartText(lastSummary,"explain");}
+ catch(e){askOut.innerText=e.message;}
+}
+async function makeQuiz(){
+ if(!lastSummary)return showMsg("لخص محاضرة أول، بعدها الاختبار.");
+ quizBox.innerHTML="بعمل الأسئلة... 🎯";score=0;answered=0;
+ try{
+  let t=AI_ENDPOINT?await smartText(lastSummary,"quiz"):"";
+  if(t){quiz=JSON.parse(t.replace(/```json|```/g,""));}
+  else{
+   const lines=lastSummary.split(/[\n.!؟]+/).map(x=>x.replace(/^•\s*/,"").trim()).filter(x=>x.length>35).slice(0,5);
+   quiz=lines.map((line,i)=>({q:"أي عبارة تلخص إحدى أفكار النص؟",options:[line,"لا توجد معلومات عن هذه الفكرة في النص.","كل ما سبق خطأ.","لا يمكن تحديد ذلك من النص."],answer:0}));
+  }
+  quizBox.innerHTML=quiz.map((x,i)=>`<div class="card"><b>${i+1}. ${esc(x.q)}</b>${x.options.map((o,j)=>`<button class="alt" onclick="answer(${i},${j},this)">${esc(o)}</button>`).join("")}</div>`).join("");
+ }catch(e){quizBox.innerHTML="الاختبار ما ظبط، جرب تاني."}
+}
+function answer(i,j,btn){
+ btn.parentElement.querySelectorAll("button").forEach(b=>b.disabled=true);answered++;
+ if(j==quiz[i].answer){score++;btn.style.background="#8be28b"}else btn.style.background="#ff9a9a";
+ if(answered==quiz.length)showMsg(score>=Math.ceil(quiz.length*.8)?`نتيجتك ${score}/${quiz.length}، ممتاز 🔥`:`نتيجتك ${score}/${quiz.length}، راجع المهم وجرب تاني.`);
+}
+async function makeCards(){
+ if(!lastSummary)return showMsg("لخص محاضرة أول.");
+ cardsBox.innerHTML="بعمل البطاقات...";
+ try{
+  let t=AI_ENDPOINT?await smartText(lastSummary,"cards"):"";
+  let cards=t?JSON.parse(t.replace(/```json|```/g,"")):lastSummary.split(/[\n.!؟]+/).map(x=>x.replace(/^•\s*/,"").trim()).filter(x=>x.length>25).slice(0,6).map((x,i)=>({front:"الفكرة "+(i+1)+" — اضغط لعرضها",back:x}));
+  cardsBox.innerHTML=cards.map(c=>`<div class="flash" onclick="this.innerText=this.dataset.b" data-b="${esc(c.back)}">${esc(c.front)}<br><small>دوس عشان تشوف الجواب</small></div>`).join("");
+ }catch(e){cardsBox.innerHTML="البطاقات ما ظبطت، جرب تاني."}
+}
+
+let studyMins=+localStorage.studyMins||25;
+let secs=studyMins*60,intv,endAt=0;
+function drawTimer(){$("timer").innerText=String(Math.floor(secs/60)).padStart(2,"0")+":"+String(secs%60).padStart(2,"0")}
+function setTime(mins){
+ if(!Number.isFinite(mins)||mins<1)return showMsg("اكتب عدد دقايق صاح أول ⏱️");
+ studyMins=Math.min(Math.floor(mins),300);localStorage.studyMins=studyMins;
+ secs=studyMins*60;clearInterval(intv);drawTimer();
+ showMsg("تمام، وقت مذاكرتك بقى "+studyMins+" دقيقة ⏱️");
+}
+function startTimer(){
+ if(secs<=0)secs=studyMins*60;
+ clearInterval(intv);endAt=Date.now()+secs*1000;
+ intv=setInterval(()=>{
+  secs=Math.max(0,Math.round((endAt-Date.now())/1000));drawTimer();
+  if(secs<=0){
+   clearInterval(intv);navigator.vibrate&&navigator.vibrate([300,150,300]);
+   try{let a=new AudioContext(),o=a.createOscillator();o.connect(a.destination);o.frequency.value=880;o.start();o.stop(a.currentTime+.6)}catch(e){}
+   showMsg("خلصت جلسة المذاكرة، اخد راحة 🎉");secs=studyMins*60;drawTimer();
+  }
+ },500);
+}
+function pauseTimer(){clearInterval(intv)}
+function resetTimer(){clearInterval(intv);secs=studyMins*60;drawTimer()}
+
+function askZubda(){
+ let t=chatInput.value.trim();if(!t)return;chatInput.value="";
+ msgs.innerHTML+=`<div class="msg">انت: ${esc(t)}</div>`;
+ let a="اسألني عن البحث، تلخيص النصوص وPDF محلياً، الاستماع، الشرح، الاختبار، البطاقات، الصوت، أو المؤقت 🧈";
+ const R=[
+ [/بحث|ما لقيت|نتائج/,"من تبويب البحث اكتب اسم المحاضرة ودوس على النتيجة، حتتلخص طوالي. لو ما اشتغل اتأكد من النت."],
+ [/رابط/,"افتح المحاضرة في يوتيوب، مشاركة، نسخ الرابط، والصقو في الرئيسية."],
+ [/تلخيص|وقف|بطي|طويل|مفتاح|حصة/,"المحاضرة الطويلة بتاخد وقت. لو ظهرت رسالة المفتاح أو الحصة، دي من صانع التطبيق ما منك."],
+ [/pdf|ملف|صور/,"من الرئيسية اختار ملف PDF ودوس لخص الـ PDF. لو الزر ما فتح الملفات أو الـ PDF صور، ما حيشتغل."],
+ [/مقال|نص/,"الصق نص المقال في الخانة ودوس لخص النص."],
+ [/اختبار|اسئلة|أسئلة/,"لخص محاضرة أول، بعدها امش تبويب اختبار ودوس اعمل لي اختبار."],
+ [/بطاقات|مراجعة/,"بعد التلخيص امش تبويب اختبار ودوس بطاقات مراجعة، ودوس البطاقة عشان يظهر الجواب."],
+ [/صوت|اسمع|سماع/,"بعد التلخيص دوس زر اسمع تحت الملخص."],
+ [/وقت|دقايق|مؤقت|مذاكرة/,"من مؤقت المذاكرة اختار 15 أو 25 أو 45 أو 60، أو اكتب دقايقك براك ودوس ثبّت وقتي."],
+ [/ستريك|راح|غبت/,"لخص محاضرة كل يوم. لو ما كان في محاضرات دوس الزر المكتوب كدا، ولو غبت أكتر من يوم الستريك بيبدا من جديد."],
+ [/مستوى|برلوم|حفار/,"المستوى بيزيد بعدد المحاضرات البتلخصها."],
+ [/مهمة/,"مهمة اليوم تلخص محاضرة واحدة بس ✅"],
+ [/نسخ|مشاركة|مفضلة/,"تحت الملخص في نسخ ومشاركة ونجمة للمفضلة."],
+ [/محاضراتي|اختفت|آخر/,"محاضراتك محفوظة في نفس التلفون في تبويب محاضراتي، دوس أي واحدة عشان يرجع ملخصها."],
+ [/ليلي|ظلام/,"دوس زر ليلي في الرئيسية 🌙"],
+ [/نت|شبكة/,"البحث والتلخيص محتاجين نت، الباقي بيشتغل بدونو."],
+ [/سلام|اهلا|هلا|مرحب/,"أهلا بيك 🧈 أنا الدعم الفني، وقف ليك شنو؟"],
+ [/شكرا|ظبط|اشتغل/,"العفو 🧈 أي حاجة تقيف ليك اسألني."]
+ ];
+ for(let [re,ans] of R)if(re.test(t)){a=ans;break}
+ msgs.innerHTML+=`<div class="msg">🧈 زبدة: ${a}</div>`;
+ chat.scrollTop=chat.scrollHeight;
+}
+render();drawTimer();
+</script>
+</body>
+</html>
